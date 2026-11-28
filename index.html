@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Dashboard</title>
+
+    <style>
+        /* ================= DESIGN TOKENS ================= */
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --muted-color: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+            --spacing: 20px;
+            --radius: 14px;
+        }
+
+        /* ================= DARK THEME ================= */
+
+        [data-theme="dark"] {
+            --primary-color: #60a5fa;
+            --secondary-color: #a78bfa;
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f1f5f9;
+            --muted-color: #cbd5e1;
+            --border-color: #334155;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ================= GLOBAL STYLES ================= */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+
+            transition: background-color 0.3s;
+        }
+
+        .logo {
+            color: var(--primary-color);
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid orange;
+            outline-offset: 4px;
+        }
+
+        /* ================= MAIN CONTENT ================= */
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: var(--muted-color);
+        }
+
+        /* ================= DASHBOARD GRID ================= */
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing);
+        }
+
+        /* Container query */
+
+        .dashboard {
+            container-type: inline-size;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+
+            transition: transform 0.3s, box-shadow 0.3s,
+                        background-color 0.3s;
+
+            animation: fadeIn 0.7s ease forwards;
+            opacity: 0;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.18);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--muted-color);
+            margin-bottom: 10px;
+        }
+
+        .card ul {
+            padding-left: 20px;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        /* ================= :HAS() SELECTOR ================= */
+
+        /* Highlight cards that contain announcements */
+
+        .card:has(.important) {
+            border-left: 5px solid #f59e0b;
+        }
+
+        /* Highlight cards with upcoming events */
+
+        .card:has(.event) {
+            border-top: 4px solid var(--primary-color);
+        }
+
+        /* ================= CONTAINER QUERIES ================= */
+
+        @container (max-width: 600px) {
+            .card {
+                padding: 18px;
+            }
+
+            .card h2 {
+                font-size: 19px;
+            }
+
+            .card p {
+                font-size: 14px;
+            }
+        }
+
+        /* ================= ANIMATION ================= */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        /* ================= REDUCED MOTION ================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+
+            .card {
+                opacity: 1;
+            }
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            .welcome h1 {
+                font-size: 24px;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--muted-color);
+            border-top: 1px solid var(--border-color);
+            margin-top: 30px;
+        }
+
+    </style>
+</head>
+
+<body data-theme="light">
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">🎓 Smart Campus</div>
+
+        <!-- NAVIGATION -->
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#events">Events</a>
+            <a href="#clubs">Clubs</a>
+            <a href="#services">Services</a>
+        </nav>
+
+        <!-- THEME BUTTON -->
+        <button id="themeToggle" aria-label="Switch to dark mode">
+            🌙 Dark Mode
+        </button>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome" id="home">
+            <h1>Welcome to Smart Campus Dashboard</h1>
+            <p>Stay updated with campus events, clubs, announcements and services.</p>
+        </section>
+
+        <!-- DASHBOARD CARDS -->
+        <section class="dashboard" aria-label="Campus dashboard">
+
+            <!-- CARD 1 -->
+            <article class="card event" id="events">
+                <h2>📅 Campus Events</h2>
+
+                <p>Upcoming university events:</p>
+
+                <ul>
+                    <li>Technical Hackathon</li>
+                    <li>Annual Cultural Fest</li>
+                    <li>Sports Meet</li>
+                </ul>
+
+                <button>View Events</button>
+            </article>
+
+            <!-- CARD 2 -->
+            <article class="card" id="clubs">
+                <h2>🎭 Student Clubs</h2>
+
+                <p>Explore student communities:</p>
+
+                <ul>
+                    <li> Coding Club</li>
+                    <li>Dance Club</li>
+                    <li>Photography Club</li>
+                </ul>
+
+                <button>Explore Clubs</button>
+            </article>
+
+            <!-- CARD 3 -->
+            <article class="card" id="announcements">
+                <h2>📢 Announcements</h2>
+
+                <p class="important">
+                    Important: Registration for upcoming campus
+                    events is now open!
+                </p>
+
+                <p>Check the university portal for new updates.</p>
+
+                <button>Read More</button>
+            </article>
+
+            <!-- CARD 4 -->
+            <article class="card" id="services">
+                <h2>🏫 Campus Services</h2>
+
+                <p>Available campus facilities:</p>
+
+                <ul>
+                    <li>Library</li>
+                    <li>Transport</li>
+                    <li>Student Support</li>
+                    <li>Wi-Fi Services</li>
+                </ul>
+
+                <button>View Services</button>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Smart Campus Dashboard | University Portal</p>
+    </footer>
+
+    <!-- JAVASCRIPT THEME TOGGLE -->
+    <script>
+        const toggleButton = document.getElementById("themeToggle");
+        const body = document.body;
+
+        toggleButton.addEventListener("click", function () {
+
+            const currentTheme = body.getAttribute("data-theme");
+
+            if (currentTheme === "light") {
+                body.setAttribute("data-theme", "dark");
+
+                toggleButton.textContent = "☀️ Light Mode";
+                toggleButton.setAttribute(
+                    "aria-label",
+                    "Switch to light mode"
+                );
+            } else {
+                body.setAttribute("data-theme", "light");
+
+                toggleButton.textContent = "🌙 Dark Mode";
+                toggleButton.setAttribute(
+                    "aria-label",
+                    "Switch to dark mode"
+                );
+            }
+
+        });
+    </script>
+
+</body>
+</html>
